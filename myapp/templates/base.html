@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal</title>
+    <style>
+        /* Global Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6f9;
+            min-height: 100vh;
+        }
+
+        /* FLEXBOX ROOT CONTAINER */
+        .app-layout {
+            display: flex;
+            flex-direction: row;       /* Places header and content side-by-side */
+            align-items: flex-start;   /* Prevents the header from stretching down */
+            min-height: 100vh;
+            padding: 0px;
+            gap: 40px;                 /* Clean spacing between sidebar and content */
+        }
+
+        /* Sidebar Styling */
+        .header {
+           width: 200px;
+  height: 150vh;   /* full screen height */
+  background: #333;
+  display: flex;
+  flex-direction: column;  /* IMPORTANT: makes it vertical */
+  padding-top: 20px;
+        }
+
+        .header a {
+            color: white;
+  padding: 12px 20px;
+  text-decoration: none;
+  display: block;
+        }
+
+        .header a:hover {
+            background: #575757;
+        }
+        .header a.active {
+            background: green;
+            color: white;
+
+        }
+
+        /* Main View Container */
+        .main-content {
+            flex-grow: 1;
+             padding: 40px;
+
+    /* Turn this area into a flex container to center its contents */
+    display: flex;
+    flex-direction: column;    /* Keeps headers, tables, or cards stacked properly */
+    justify-content: flex-start; /* Keeps content starting near the top of the viewport */
+    align-items: center;* Allows the form or table to take the rest of the space */
+
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <div class="header">
+            <a href="{% url 'addstudents' %}" class="{% if request.resolver_match.url_name == 'addstudents' %}active{% endif %}">ADD STUDENTS</a>
+            <a href="{% url 'display' %}" class="{% if request.resolver_match.url_name == 'display' %}active{% endif %}">STUDENT LIST</a>
+        </div>
+
+        <div class="main-content">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+    </div>
+
+</body>
+</html>

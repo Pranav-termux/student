@@ -1,0 +1,13 @@
+from django.urls import path
+from myapp import views
+from django.conf import settings
+from django.conf.urls.static import static
+
+urlpatterns = [
+    path('', views.display, name='display'),
+    path('add/', views.addstudents, name='addstudents'),
+    path('edit/<int:id>/', views.update, name='update'),
+    path('delete/<int:id>/', views.delete, name='delete'),
+    ]
+if settings.DEBUG:
+    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
